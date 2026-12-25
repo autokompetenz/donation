@@ -8,22 +8,34 @@ interface NewDossierModalProps {
   onCreated: (dossier: DossierDetail) => void;
 }
 
-const DEFAULT_EVALUATION_STEPS = [
-  'Réception de la candidature',
-  'Vérification d’éligibilité',
-  'Étude des pièces justificatives',
-  'Évaluation du mérite par le comité',
-  'Décision finale et annonce',
-];
-
 const DEFAULT_STEPS_BY_CATEGORY: Record<string, string[]> = {
-  'Projet social & solidaire': DEFAULT_EVALUATION_STEPS,
-  'Éducation & Formation': DEFAULT_EVALUATION_STEPS,
-  'Santé & Bien-être': DEFAULT_EVALUATION_STEPS,
-  'Entrepreneuriat à impact': DEFAULT_EVALUATION_STEPS,
-  'Transition écologique': DEFAULT_EVALUATION_STEPS,
-  'Culture & Patrimoine': DEFAULT_EVALUATION_STEPS,
-  'Autre initiative': DEFAULT_EVALUATION_STEPS,
+  'Création d’entreprise': [
+    'Cadrage juridique & forme sociale',
+    'Rédaction du projet de statuts',
+    'Dépôt du capital social',
+    'Publication de l’annonce légale',
+    'Immatriculation & extrait Kbis',
+  ],
+  'Immobilier & Notariat': [
+    'Signature du compromis de vente',
+    'Instruction du financement bancaire',
+    'Purge du droit de préemption',
+    'Signature de l’acte authentique',
+  ],
+  'Immigration & Visas': [
+    'Audit d’éligibilité et liste des pièces',
+    'Collecte des justificatifs',
+    'Dépôt du dossier en préfecture',
+    'Instruction & vérification',
+    'Convocation & retrait du titre',
+  ],
+  'Projet digital & Agence': [
+    'Atelier de cadrage & cahier des charges',
+    'Conception des maquettes',
+    'Développement & intégration',
+    'Recette client',
+    'Mise en ligne',
+  ],
 };
 
 export function NewDossierModal({ onClose, onCreated }: NewDossierModalProps) {
@@ -35,12 +47,8 @@ export function NewDossierModal({ onClose, onCreated }: NewDossierModalProps) {
   const [dueDate, setDueDate] = useState('');
   const [summary, setSummary] = useState('');
   const [internalNote, setInternalNote] = useState('');
-  const [meritScore, setMeritScore] = useState('');
-  const [steps, setSteps] = useState<string[]>(DEFAULT_EVALUATION_STEPS);
-  const [documents, setDocuments] = useState<string[]>([
-    'Présentation complète du projet',
-    'Budget prévisionnel détaillé',
-  ]);
+  const [steps, setSteps] = useState<string[]>(DEFAULT_STEPS_BY_CATEGORY[DOSSIER_CATEGORIES[0]] ?? ['Ouverture du dossier']);
+  const [documents, setDocuments] = useState<string[]>(['Justificatif de projet']);
   const [newStep, setNewStep] = useState('');
   const [newDoc, setNewDoc] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -73,7 +81,6 @@ export function NewDossierModal({ onClose, onCreated }: NewDossierModalProps) {
     setSubmitting(true);
     setError('');
     try {
-      const parsedScore = meritScore.trim() === '' ? null : Number(meritScore);
       const created = await createDossier({
         title: title.trim(),
         category,
@@ -82,7 +89,6 @@ export function NewDossierModal({ onClose, onCreated }: NewDossierModalProps) {
         clientPhone: clientPhone.trim(),
         summary: summary.trim(),
         internalNote: internalNote.trim(),
-        meritScore: parsedScore !== null && Number.isFinite(parsedScore) ? Math.min(100, Math.max(0, Math.round(parsedScore))) : null,
         dueDate: dueDate || null,
         initialSteps: steps,
         initialDocuments: documents,
@@ -206,25 +212,9 @@ export function NewDossierModal({ onClose, onCreated }: NewDossierModalProps) {
               />
             </div>
 
-            <div>
-              <label htmlFor="nd-score" className="block text-xs font-medium text-slate-700 mb-1.5">
-                Note de mérite interne (/100)
-              </label>
-              <input
-                id="nd-score"
-                type="number"
-                min={0}
-                max={100}
-                value={meritScore}
-                onChange={(e) => setMeritScore(e.target.value)}
-                placeholder="Ex. 84 (optionnel)"
-                className="w-full text-sm px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 focus:border-[#1E3A5F] tabular-nums"
-              />
-            </div>
-
             <div className="sm:col-span-2">
               <label htmlFor="nd-summary" className="block text-xs font-medium text-slate-700 mb-1.5">
-                Résumé visible par le candidat
+                Résumé visible par le client
               </label>
               <textarea
                 id="nd-summary"

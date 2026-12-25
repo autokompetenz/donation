@@ -54,7 +54,6 @@ export function AdvisorDossierEditor({
   const [status, setStatus] = useState<DossierStatus>(dossier.status);
   const [summary, setSummary] = useState(dossier.summary);
   const [internalNote, setInternalNote] = useState(dossier.internalNote);
-  const [meritScore, setMeritScore] = useState<string>(dossier.meritScore === null ? '' : String(dossier.meritScore));
   const [dueDate, setDueDate] = useState(dossier.dueDate ?? '');
   const [savingMeta, setSavingMeta] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -73,9 +72,8 @@ export function AdvisorDossierEditor({
     setStatus(dossier.status);
     setSummary(dossier.summary);
     setInternalNote(dossier.internalNote);
-    setMeritScore(dossier.meritScore === null ? '' : String(dossier.meritScore));
     setDueDate(dossier.dueDate ?? '');
-  }, [dossier.id, dossier.status, dossier.summary, dossier.internalNote, dossier.meritScore, dossier.dueDate]);
+  }, [dossier.id, dossier.status, dossier.summary, dossier.internalNote, dossier.dueDate]);
 
   const shareUrl = `${window.location.origin}/suivi/${dossier.trackingCode}`;
 
@@ -94,12 +92,10 @@ export function AdvisorDossierEditor({
     setSavingMeta(true);
     setError('');
     try {
-      const parsedScore = meritScore.trim() === '' ? null : Number(meritScore);
       const updated = await updateDossier(dossier.id, {
         status,
         summary,
         internalNote,
-        meritScore: parsedScore !== null && Number.isFinite(parsedScore) ? Math.min(100, Math.max(0, Math.round(parsedScore))) : null,
         dueDate: dueDate || null,
       });
       onUpdated(updated);
@@ -409,36 +405,17 @@ export function AdvisorDossierEditor({
               Informations & notes
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="ed-due" className="block text-xs font-medium text-slate-700 mb-1.5">
-                  Échéance prévisionnelle
-                </label>
-                <input
-                  id="ed-due"
-                  type="date"
-                  value={dueDate}
-                  onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 focus:border-[#1E3A5F]"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="ed-score" className="flex items-center gap-1.5 text-xs font-medium text-slate-700 mb-1.5">
-                  <Lock className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                  Évaluation mérite interne (/100)
-                </label>
-                <input
-                  id="ed-score"
-                  type="number"
-                  min={0}
-                  max={100}
-                  value={meritScore}
-                  onChange={(e) => setMeritScore(e.target.value)}
-                  placeholder="Non évalué"
-                  className="w-full text-sm px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 focus:border-[#1E3A5F]"
-                />
-              </div>
+            <div>
+              <label htmlFor="ed-due" className="block text-xs font-medium text-slate-700 mb-1.5">
+                Échéance prévisionnelle
+              </label>
+              <input
+                id="ed-due"
+                type="date"
+                value={dueDate}
+                onChange={(e) => setDueDate(e.target.value)}
+                className="text-sm px-3 py-2 border border-slate-300 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 focus:border-[#1E3A5F]"
+              />
             </div>
 
             <div>

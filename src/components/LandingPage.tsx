@@ -29,13 +29,13 @@ export function LandingPage({ onLookupCode, onOpenAdvisor }: LandingPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111827] flex flex-col">
       {/* Top Bar Contract: strictly 3 zones */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
           <a
             href="#accueil"
-            className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+            className="font-display text-xl font-semibold tracking-tight text-[#111827] whitespace-nowrap shrink-0"
           >
             ClairDossier
           </a>
@@ -72,16 +72,16 @@ export function LandingPage({ onLookupCode, onOpenAdvisor }: LandingPageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center">
                 <p className="text-xs font-medium text-slate-500 tracking-wide">
-                  Programme de dotation · 980 000 € · Sélection au mérite
+                  Portail de suivi · Temps réel · Sans création de compte client
                 </p>
                 <h1
-                  className="mt-4 font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 leading-[1.12]"
+                  className="mt-4 font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#111827] leading-[1.08]"
                   style={{ textWrap: 'balance' }}
                 >
-                  Dotation de 980 000 € attribuée au projet le plus méritant
+                  Chaque client suit l’avancement de son dossier en direct
                 </h1>
-                <p className="mt-5 text-base text-slate-600 leading-relaxed max-w-xl">
-                  Suivez en temps réel l’examen de votre candidature, les pièces attendues et les retours du comité d’évaluation. Aucun compte n’est nécessaire pour consulter votre dossier.
+                <p className="mt-6 text-[16px] text-slate-600 leading-[1.7] max-w-xl">
+                  Centralisez vos étapes, pièces justificatives et échanges au même endroit. Dès que vous mettez à jour un dossier, la page de votre client s’actualise instantanément.
                 </p>
 
                 {/* Primary Focal Anchor: Client tracking code lookup */}
@@ -152,16 +152,16 @@ export function LandingPage({ onLookupCode, onOpenAdvisor }: LandingPageProps) {
             {/* Quiet full-width value row below split */}
             <div className="mt-14 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
               <div>
-                <p className="font-semibold text-slate-900 tabular-nums">Enveloppe de 980 000 €</p>
-                <p className="mt-1 text-slate-600">Attribuée intégralement selon des critères d’impact, de faisabilité et de transparence.</p>
+                <p className="font-semibold text-slate-900 tabular-nums">1 lien unique par client</p>
+                <p className="mt-1 text-slate-600">Accessible instantanément sur ordinateur ou mobile sans mot de passe à retenir.</p>
               </div>
               <div>
-                <p className="font-semibold text-slate-900">Évaluation suivie en direct</p>
-                <p className="mt-1 text-slate-600">Chaque étape de lecture et chaque demande de pièce s’actualisent immédiatement sur votre page.</p>
+                <p className="font-semibold text-slate-900">Mises à jour instantanées</p>
+                <p className="mt-1 text-slate-600">Chaque changement d’étape ou de pièce apparaît en direct chez votre client.</p>
               </div>
               <div>
-                <p className="font-semibold text-slate-900">Aucun frais de dossier</p>
-                <p className="mt-1 text-slate-600">Le dépôt et le suivi de votre candidature sont entièrement gratuits et confidentiels.</p>
+                <p className="font-semibold text-slate-900">Notes internes isolées</p>
+                <p className="mt-1 text-slate-600">Vos commentaires privés restent strictement réservés à votre espace conseiller.</p>
               </div>
             </div>
           </div>
@@ -189,38 +189,38 @@ export function LandingPage({ onLookupCode, onOpenAdvisor }: LandingPageProps) {
             </div>
 
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900" style={{ textWrap: 'balance' }}>
-                Un processus de sélection clair en trois étapes
+              <h2 className="font-display text-3xl sm:text-[2.125rem] font-semibold tracking-tight text-[#111827] leading-[1.16]" style={{ textWrap: 'balance' }}>
+                Un suivi structuré en trois étapes simples
               </h2>
-              <p className="mt-3 text-slate-600 leading-relaxed max-w-xl">
-                Chaque candidature est examinée avec la même rigueur afin d’identifier l’initiative la plus méritante, durable et transparente.
+              <p className="mt-4 text-[15px] text-slate-600 leading-[1.7] max-w-xl">
+                Pensé pour les cabinets de conseil, agences, études notariales, courtiers et indépendants qui souhaitent offrir une visibilité claire à leurs clients.
               </p>
 
-              <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
-                <div className="py-5 flex gap-5">
-                  <span className="font-mono text-xs font-medium text-slate-400 pt-1 tabular-nums">01</span>
+              <div className="mt-9 divide-y divide-slate-200/90 border-y border-slate-200/90">
+                <div className="py-5 flex gap-6">
+                  <span className="font-mono text-xs font-medium text-slate-400 pt-1.5 tabular-nums">01</span>
                   <div>
-                    <h3 className="text-base font-semibold text-slate-900">Enregistrement de la candidature</h3>
+                    <h3 className="font-display text-lg font-medium text-[#111827]">Créez le dossier et ses jalons</h3>
                     <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-                      Dès réception, un code confidentiel unique vous est transmis pour accéder à votre espace de suivi personnel.
+                      Définissez les étapes clés, la date prévisionnelle et la liste des pièces attendues. Un code confidentiel unique est généré automatiquement.
                     </p>
                   </div>
                 </div>
-                <div className="py-5 flex gap-5">
-                  <span className="font-mono text-xs font-medium text-slate-400 pt-1 tabular-nums">02</span>
+                <div className="py-5 flex gap-6">
+                  <span className="font-mono text-xs font-medium text-slate-400 pt-1.5 tabular-nums">02</span>
                   <div>
-                    <h3 className="text-base font-semibold text-slate-900">Vérification & examen du mérite</h3>
+                    <h3 className="font-display text-lg font-medium text-[#111827]">Partagez le lien de suivi</h3>
                     <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-                      Le comité analyse vos pièces justificatives, la clarté de votre budget et l’impact concret de votre projet.
+                      Envoyez l’URL dédiée par e-mail ou messagerie. Votre client voit aussitôt la progression globale, les actions attendues et l’historique.
                     </p>
                   </div>
                 </div>
-                <div className="py-5 flex gap-5">
-                  <span className="font-mono text-xs font-medium text-slate-400 pt-1 tabular-nums">03</span>
+                <div className="py-5 flex gap-6">
+                  <span className="font-mono text-xs font-medium text-slate-400 pt-1.5 tabular-nums">03</span>
                   <div>
-                    <h3 className="text-base font-semibold text-slate-900">Décision finale en temps réel</h3>
+                    <h3 className="font-display text-lg font-medium text-[#111827]">Avancez ensemble en temps réel</h3>
                     <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-                      Suivez chaque avancée et échangez directement avec le comité jusqu’à l’annonce du projet retenu.
+                      Validez chaque pièce transmise, mettez à jour le statut des étapes et échangez directement dans le fil du dossier sans recharger la page.
                     </p>
                   </div>
                 </div>

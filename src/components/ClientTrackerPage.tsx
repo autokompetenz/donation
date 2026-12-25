@@ -236,7 +236,7 @@ export function ClientTrackerPage({
                     <span aria-hidden="true">·</span>
                     <span>Mis à jour le {formatFrenchDateTime(dossier.updatedAt)}</span>
                   </div>
-                  <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                  <h1 className="mt-2.5 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#111827] leading-[1.12]">
                     {dossier.title}
                   </h1>
                   <p className="mt-1.5 text-sm text-slate-600">

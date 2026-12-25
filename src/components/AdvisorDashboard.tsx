@@ -47,7 +47,6 @@ export function AdvisorDashboard({
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
-  const [sortBy, setSortBy] = useState<'recent' | 'merit'>('recent');
   const [showNewModal, setShowNewModal] = useState(false);
   const [seeding, setSeeding] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -128,7 +127,7 @@ export function AdvisorDashboard({
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const list = dossiers.filter((d) => {
+    return dossiers.filter((d) => {
       if (statusFilter !== 'all' && d.status !== statusFilter) return false;
       if (!q) return true;
       return (
@@ -138,11 +137,7 @@ export function AdvisorDashboard({
         d.category.toLowerCase().includes(q)
       );
     });
-    if (sortBy === 'merit') {
-      return [...list].sort((a, b) => (b.meritScore ?? -1) - (a.meritScore ?? -1));
-    }
-    return list;
-  }, [dossiers, search, statusFilter, sortBy]);
+  }, [dossiers, search, statusFilter]);
 
   const stats = useMemo(() => {
     const active = dossiers.filter((d) => d.status !== 'termine').length;
@@ -310,41 +305,27 @@ export function AdvisorDashboard({
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
-                    {([
-                      ['all', 'Tous'],
-                      ['nouveau', 'Ouverts'],
-                      ['en_cours', 'En cours'],
-                      ['action_requise', 'Action requise'],
-                      ['termine', 'Clôturés'],
-                    ] as const).map(([value, label]) => (
-                      <button
-                        key={value}
-                        type="button"
-                        onClick={() => setStatusFilter(value)}
-                        className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          statusFilter === value
-                            ? 'bg-white text-slate-900 shadow-sm'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setSortBy((prev) => (prev === 'recent' ? 'merit' : 'recent'))}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      sortBy === 'merit'
-                        ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]'
-                        : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
-                    }`}
-                  >
-                    {sortBy === 'merit' ? 'Tri : Meilleures notes' : 'Trier par mérite'}
-                  </button>
+                <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
+                  {([
+                    ['all', 'Tous'],
+                    ['nouveau', 'Ouverts'],
+                    ['en_cours', 'En cours'],
+                    ['action_requise', 'Action requise'],
+                    ['termine', 'Clôturés'],
+                  ] as const).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setStatusFilter(value)}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        statusFilter === value
+                          ? 'bg-white text-slate-900 shadow-sm'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -366,7 +347,7 @@ export function AdvisorDashboard({
                     Aucun dossier pour le moment
                   </h2>
                   <p className="mt-1.5 text-sm text-slate-600 max-w-md mx-auto">
-                    Créez votre première candidature pour générer un lien de suivi en direct, ou chargez quatre dossiers d’exemple pour la dotation de 980 000 €.
+                    Créez votre premier dossier client pour générer un lien de suivi en direct, ou chargez quatre dossiers réalistes pour explorer l’interface.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <button
@@ -375,7 +356,7 @@ export function AdvisorDashboard({
                       className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#1E3A5F] hover:bg-[#162C49] rounded-lg transition-colors cursor-pointer"
                     >
                       <Plus className="w-4 h-4" aria-hidden="true" />
-                      Ajouter une candidature
+                      Créer mon premier dossier
                     </button>
                     <button
                       type="button"
@@ -384,7 +365,7 @@ export function AdvisorDashboard({
                       className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-60 rounded-lg transition-colors cursor-pointer"
                     >
                       <FolderPlus className="w-4 h-4" aria-hidden="true" />
-                      {seeding ? 'Chargement…' : 'Charger 4 candidatures d’exemple'}
+                      {seeding ? 'Chargement…' : 'Charger 4 dossiers d’exemple'}
                     </button>
                   </div>
                 </div>
@@ -401,7 +382,6 @@ export function AdvisorDashboard({
                           <th className="py-3 px-5">Dossier & client</th>
                           <th className="py-3 px-4 whitespace-nowrap">Code de suivi</th>
                           <th className="py-3 px-4 whitespace-nowrap">Statut</th>
-                          <th className="py-3 px-4 whitespace-nowrap text-right">Mérite</th>
                           <th className="py-3 px-4 whitespace-nowrap text-right">Avancement</th>
                           <th className="py-3 px-4 whitespace-nowrap">Échéance</th>
                           <th className="py-3 px-5 whitespace-nowrap text-right">Partage</th>
@@ -425,13 +405,6 @@ export function AdvisorDashboard({
                             </td>
                             <td className="py-3 px-4 whitespace-nowrap">
                               <DossierStatusText status={d.status} />
-                            </td>
-                            <td className="py-3 px-4 whitespace-nowrap text-right font-mono text-xs tabular-nums">
-                              {d.meritScore === null ? (
-                                <span className="text-slate-400">—</span>
-                              ) : (
-                                <span className="font-semibold text-slate-900">{d.meritScore}/100</span>
-                              )}
                             </td>
                             <td className="py-3 px-4 whitespace-nowrap text-right">
                               <span className="font-mono text-xs font-medium text-slate-800 tabular-nums">

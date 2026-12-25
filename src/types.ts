@@ -131,14 +131,12 @@ export const DOCUMENT_STATUS_LABELS: Record<DocumentStatus, string> = {
   a_corriger: 'À corriger',
 };
 
-export const GRANT_AMOUNT_LABEL = '980 000 €';
-
 export const DOSSIER_CATEGORIES = [
-  'Projet social & solidaire',
-  'Éducation & Formation',
-  'Santé & Bien-être',
-  'Entrepreneuriat à impact',
-  'Transition écologique',
-  'Culture & Patrimoine',
-  'Autre initiative',
+  'Création d’entreprise',
+  'Immobilier & Notariat',
+  'Comptabilité & Fiscalité',
+  'Immigration & Visas',
+  'Juridique & Contrats',
+  'Projet digital & Agence',
+  'Autre démarche',
 ] as const;
