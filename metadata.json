@@ -1,0 +1,6 @@
+{
+  "name": "ClairDossier",
+  "description": "Portail de suivi de dossiers clients en temps réel propulsé par Neon PostgreSQL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
